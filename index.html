@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Social Sciences Showcase 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Cinzel:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--g:#00ff8a;--gd:rgba(0,255,138,.08);--gb:rgba(0,255,138,.35);--gm:rgba(0,220,110,.55);--bg:#010d07;--card:rgba(2,22,12,.88);--brd:rgba(0,200,100,.2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100vh;background:var(--bg);font-family:'Exo 2',sans-serif;color:#fff;overflow-x:hidden}
+
+/* Aurora layers */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky span{position:absolute;border-radius:50%;filter:blur(80px)}
+.s1{width:90vw;height:90vw;top:-30vh;left:-20vw;background:radial-gradient(ellipse,rgba(0,180,90,.18) 0%,transparent 65%);animation:sk1 11s ease-in-out infinite alternate}
+.s2{width:80vw;height:70vw;top:0;right:-15vw;background:radial-gradient(ellipse,rgba(30,220,110,.13) 0%,transparent 60%);animation:sk2 13s ease-in-out infinite alternate}
+.s3{width:70vw;height:60vw;bottom:-10vh;left:10vw;background:radial-gradient(ellipse,rgba(0,200,100,.1) 0%,transparent 60%);animation:sk3 9s ease-in-out infinite alternate}
+.s4{width:40vw;height:40vw;top:20%;left:30%;background:radial-gradient(ellipse,rgba(60,255,150,.07) 0%,transparent 65%);animation:sk1 7s ease-in-out infinite alternate-reverse}
+@keyframes sk1{to{transform:translateY(-8%) scaleX(1.1)}}
+@keyframes sk2{to{transform:translateY(6%) rotate(4deg)}}
+@keyframes sk3{to{transform:scaleY(1.18) scaleX(1.06)}}
+
+/* Stars */
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw var(--td,3s) var(--del,0s) ease-in-out infinite alternate}
+@keyframes tw{0%{opacity:.1}100%{opacity:.75}}
+
+/* aurora shimmer band */
+.shimmer-band{position:fixed;top:0;left:0;right:0;height:40vh;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(0,200,100,.07) 0%,
+    rgba(20,240,120,.13) 18%,
+    rgba(0,180,90,.08) 36%,
+    transparent 60%);
+  animation:shim 6s ease-in-out infinite alternate;
+  filter:blur(18px)}
+@keyframes shim{0%{opacity:.7;transform:scaleY(1) translateY(0)}100%{opacity:1;transform:scaleY(1.12) translateY(-4%)}}
+
+/* Wrap */
+.wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:1.2rem 1.4rem 2.5rem}
+
+/* ── HEADER ── */
+.hdr{text-align:center;padding:1.6rem 0 .6rem}
+.hdr-orn{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px}
+.hdr-line{flex:1;max-width:140px;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,138,.35),rgba(180,255,220,.5),transparent)}
+.hdr-gem{font-family:'Cormorant Garamond',serif;color:rgba(160,255,200,.45);font-size:1.1rem;letter-spacing:.6rem;font-style:italic}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:0;line-height:1;margin-bottom:4px}
+.l-main{font-family:'Cinzel',serif;font-size:clamp(2.6rem,6.5vw,5.4rem);font-weight:900;letter-spacing:.18em;color:#fff;
+  background:linear-gradient(135deg,rgba(200,255,230,.9) 0%,#fff 35%,rgba(180,255,210,.85) 55%,rgba(140,240,190,.8) 75%,#fff 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-shadow:none;filter:drop-shadow(0 0 30px rgba(0,255,138,.35)) drop-shadow(0 2px 2px rgba(0,0,0,.5));
+  line-height:1.05}
+.l-2{font-family:'Cinzel',serif;font-size:clamp(3.2rem,8vw,6.5rem);font-weight:900;
+  background:linear-gradient(135deg,rgba(200,255,230,.9) 0%,#fff 40%,rgba(140,240,190,.8) 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 28px rgba(0,255,138,.4));margin-left:8px;line-height:1.05}
+.l-sub{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1rem,2.8vw,1.45rem);
+  letter-spacing:.5em;color:rgba(200,255,225,.6);text-transform:uppercase;
+  text-shadow:0 0 24px rgba(0,230,120,.5);margin-top:6px;font-style:italic}
+.gline{height:1px;max-width:520px;margin:14px auto 8px;
+  background:linear-gradient(90deg,transparent,rgba(0,255,138,.25),rgba(180,255,220,.6),rgba(255,255,255,.4),rgba(180,255,220,.6),rgba(0,255,138,.25),transparent);
+  box-shadow:0 0 14px rgba(0,255,138,.25)}
+.tag{font-family:'Cormorant Garamond',serif;font-weight:600;font-style:italic;font-size:.92rem;letter-spacing:.18em;color:rgba(160,255,200,.45);text-shadow:0 0 16px rgba(0,230,120,.3)}
+
+/* ── NAV ── */
+nav{display:flex;justify-content:center;gap:6px;margin-bottom:1.4rem;flex-wrap:wrap}
+.nb{padding:9px 26px;font-family:'Cinzel',serif;font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border:1px solid rgba(0,200,100,.2);background:rgba(0,18,9,.55);color:rgba(0,210,110,.55);transition:all .22s;backdrop-filter:blur(12px)}
+.nb.on{border-color:rgba(0,255,138,.5);background:rgba(0,45,20,.65);color:rgba(200,255,225,.85);box-shadow:0 0 22px rgba(0,255,138,.12),inset 0 0 20px rgba(0,255,138,.04)}
+.nb:hover:not(.on){border-color:rgba(0,200,100,.38);color:rgba(0,255,138,.8)}
+
+/* ── PANEL ── */
+.panel{background:var(--card);border:1px solid var(--brd);border-radius:3px;padding:1.4rem;backdrop-filter:blur(16px);box-shadow:0 0 70px rgba(0,120,50,.12),inset 0 0 50px rgba(0,80,30,.06)}
+
+/* Manage */
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
+.pt{font-family:'Cinzel',serif;color:rgba(200,255,225,.85);font-size:1rem;font-weight:700;letter-spacing:.1em;text-shadow:0 0 14px rgba(0,255,138,.25)}
+.btn-a{padding:7px 16px;border:1px solid rgba(0,200,100,.4);background:rgba(0,50,22,.6);color:#5fffa8;font-family:'Exo 2',sans-serif;font-weight:700;cursor:pointer;font-size:.8rem;letter-spacing:.06em;transition:all .2s}
+.btn-a:hover{box-shadow:0 0 14px rgba(0,255,138,.18);border-color:rgba(0,255,138,.55)}
+.gm{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.9rem}
+.tc{border:1px solid rgba(0,180,80,.15);border-radius:3px;background:rgba(0,18,8,.65);padding:.75rem;position:relative}
+.bdel{position:absolute;top:7px;right:7px;background:rgba(70,12,12,.75);border:1px solid rgba(180,50,50,.4);padding:2px 7px;cursor:pointer;color:rgba(255,100,100,.7);font-size:.7rem;transition:all .2s}
+.ib{position:relative;padding-bottom:56.25%;border-radius:2px;overflow:hidden;border:1px solid rgba(0,180,80,.14);background:#010d05}
+.ib img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#010d05}
+.bri{position:absolute;top:5px;right:5px;z-index:2;background:rgba(70,12,12,.8);border:1px solid rgba(180,50,50,.4);padding:2px 5px;cursor:pointer;color:rgba(255,100,100,.7);font-size:.68rem}
+.ul{display:block;position:relative;padding-bottom:56.25%;border:1px dashed rgba(0,180,80,.22);border-radius:2px;cursor:pointer;background:rgba(0,12,6,.5);transition:all .2s}
+.ul:hover{border-color:rgba(0,255,138,.38);background:rgba(0,22,10,.55)}
+.ul-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:rgba(0,200,90,.4);font-size:.8rem;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:.04em}
+.tni{margin-top:.5rem;background:rgba(0,16,7,.6);border:1px solid rgba(0,180,80,.22);border-radius:2px;padding:6px 10px;color:#5fffa8;font-family:'Exo 2',sans-serif;font-size:.8rem;width:100%;outline:none;letter-spacing:.04em;transition:border .2s}
+.tni::placeholder{color:rgba(0,180,80,.26)}
+.tni:focus{border-color:rgba(0,255,138,.42);box-shadow:0 0 8px rgba(0,255,138,.07)}
+.empty{text-align:center;padding:2.5rem;color:rgba(0,180,80,.35);font-size:.88rem;letter-spacing:.06em}
+
+/* Select */
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.85rem}
+.sc{cursor:pointer;border-radius:3px;padding:.45rem;position:relative;transition:all .22s}
+.sc.sel{border:1px solid rgba(0,255,138,.52);background:rgba(0,42,18,.65);box-shadow:0 0 18px rgba(0,255,138,.16)}
+.sc.nos{border:1px solid rgba(0,150,60,.16);background:rgba(0,12,6,.5)}
+.sc:hover{border-color:rgba(0,200,100,.36)}
+.cb{position:absolute;top:6px;right:6px;background:rgba(0,210,100,.88);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;color:#001a0e;font-weight:900;font-size:.75rem}
+.scn{text-align:center;margin-top:4px;font-size:.72rem;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:.04em;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scc{display:inline-block;margin-top:9px;padding:4px 18px;border:1px solid rgba(0,200,100,.25);color:#5fffa8;font-size:.8rem;background:rgba(0,32,14,.45);letter-spacing:.1em;font-family:'Rajdhani',sans-serif;font-weight:600}
+
+/* ── RANDOM ── */
+.sw{text-align:center;padding:3.5rem 0}
+.btn-start{position:relative;padding:18px 56px;font-family:'Exo 2',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;background:transparent;color:#5fffa8;border:none;outline:none;transition:transform .2s}
+.btn-start:hover:not(:disabled){transform:scale(1.04)}
+.btn-start:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.btn-start .bframe{position:absolute;inset:0;border:1px solid rgba(0,255,138,.45);transition:all .2s}
+.btn-start .bframe::before,.btn-start .bframe::after{content:'';position:absolute;width:10px;height:10px;border-color:rgba(0,255,138,.8)}
+.btn-start .bframe::before{top:-1px;left:-1px;border-top:2px solid;border-left:2px solid}
+.btn-start .bframe::after{bottom:-1px;right:-1px;border-bottom:2px solid;border-right:2px solid}
+.btn-start:hover:not(:disabled) .bframe{box-shadow:0 0 40px rgba(0,255,138,.25),inset 0 0 30px rgba(0,255,138,.05)}
+.btn-start span{position:relative;z-index:1;font-family:'Cinzel',serif;font-size:1rem;letter-spacing:.2em}
+
+/* Spin slot */
+.spin-outer{max-width:680px;margin:0 auto}
+.spin-lbl{text-align:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-style:italic;font-size:.95rem;letter-spacing:.22em;color:rgba(160,255,200,.45);margin-bottom:.85rem;text-shadow:0 0 12px rgba(0,230,120,.25)}
+.spin-frame{position:relative;border-radius:3px;overflow:hidden;background:#020f07}
+.spin-frame .simg-wrap{position:relative;padding-bottom:56.25%}
+.spin-frame .simg-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#020f07}
+/* scanline */
+.scan{position:absolute;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,rgba(0,255,138,.7),rgba(255,255,255,.4),rgba(0,255,138,.7),transparent);animation:scanDown 1s linear infinite;z-index:4;pointer-events:none}
+@keyframes scanDown{0%{top:-4px;opacity:.9}100%{top:calc(56.25% - 4px);opacity:.25}}
+/* vignette */
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(1,12,6,.65) 100%);pointer-events:none;z-index:3}
+/* corners */
+.corn{position:absolute;width:16px;height:16px;border-color:rgba(0,255,138,.55);z-index:5;pointer-events:none}
+.corn.tl{top:0;left:0;border-top:2px solid;border-left:2px solid}
+.corn.tr{top:0;right:0;border-top:2px solid;border-right:2px solid}
+.corn.bl{bottom:40px;left:0;border-bottom:2px solid;border-left:2px solid}
+.corn.br{bottom:40px;right:0;border-bottom:2px solid;border-right:2px solid}
+/* glow border */
+.spin-frame .gfr{position:absolute;inset:0;pointer-events:none;z-index:6;border:1px solid rgba(0,255,138,.3);border-radius:3px;transition:all .4s}
+/* bottom bar */
+.sbar{height:2px;background:linear-gradient(90deg,transparent,rgba(0,255,138,.6),rgba(255,255,255,.3),rgba(0,255,138,.6),transparent);box-shadow:0 0 10px rgba(0,255,138,.4);animation:bpulse 1.2s ease-in-out infinite alternate}
+@keyframes bpulse{0%{opacity:.4}100%{opacity:1}}
+/* name */
+.sname{text-align:center;padding:.55rem 1rem;font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;font-style:italic;color:rgba(0,210,100,.65);letter-spacing:.1em;background:rgba(0,10,5,.72);min-height:2.35rem;display:flex;align-items:center;justify-content:center;transition:all .3s}
+/* speed dots */
+.spd{display:flex;justify-content:center;gap:6px;margin-top:.65rem}
+.spd-dot{width:6px;height:6px;border-radius:50%;background:rgba(0,255,138,.25);transition:all .15s}
+.spd-dot.on{background:rgba(0,255,138,.85);box-shadow:0 0 6px rgba(0,255,138,.6)}
+
+/* Result reveal */
+.result-outer{max-width:680px;margin:.5rem auto 0;animation:revIn .55s cubic-bezier(.22,1,.36,1)}
+@keyframes revIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.res-label{text-align:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-style:italic;font-size:.95rem;letter-spacing:.22em;color:rgba(160,255,200,.55);margin-bottom:.75rem;text-shadow:0 0 16px rgba(0,255,138,.3)}
+.res-card{border:1px solid rgba(0,255,138,.55);border-radius:3px;background:rgba(2,18,10,.92);overflow:hidden;box-shadow:0 0 60px rgba(0,255,138,.22),0 0 120px rgba(0,200,100,.1)}
+.rimg{position:relative;padding-bottom:56.25%}
+.rimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#020f07}
+.rc{position:absolute;width:18px;height:18px;border-color:rgba(0,255,138,.7);z-index:2}
+.rc.tl{top:0;left:0;border-top:2px solid;border-left:2px solid}
+.rc.tr{top:0;right:0;border-top:2px solid;border-right:2px solid}
+.rc.bl{bottom:0;left:0;border-bottom:2px solid;border-left:2px solid}
+.rc.br{bottom:0;right:0;border-bottom:2px solid;border-right:2px solid}
+.rbar{height:2px;background:linear-gradient(90deg,transparent,rgba(0,255,138,.7),rgba(255,255,255,.35),rgba(0,255,138,.7),transparent);box-shadow:0 0 14px rgba(0,255,138,.45)}
+.rname{text-align:center;padding:.65rem 1.2rem;font-family:'Cinzel',serif;font-size:1.15rem;font-weight:700;color:rgba(200,255,225,.9);letter-spacing:.12em;text-shadow:0 0 26px rgba(0,255,138,.55);background:rgba(0,14,7,.75)}
+.sparkle{text-align:center;margin-top:1rem;font-size:1.2rem;letter-spacing:.9rem;color:#5fffa8;animation:spk .5s ease-out;text-shadow:0 0 18px rgba(0,255,138,.65)}
+@keyframes spk{from{opacity:0;letter-spacing:2rem}to{opacity:1;letter-spacing:.9rem}}
+
+/* Buttons row */
+.br{display:flex;justify-content:center;gap:8px;margin-top:1.3rem;flex-wrap:wrap}
+.bc{padding:9px 24px;font-family:'Exo 2',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.1em;cursor:pointer;border:1px solid rgba(0,200,100,.4);background:rgba(0,45,20,.6);color:#5fffa8;border-radius:2px;transition:all .2s}
+.bc:hover{box-shadow:0 0 14px rgba(0,255,138,.18)}
+.brr{padding:9px 24px;font-family:'Exo 2',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.1em;cursor:pointer;border:1px solid rgba(0,150,60,.25);background:rgba(0,16,7,.6);color:rgba(0,200,100,.6);border-radius:2px;transition:all .2s}
+.brr:hover{border-color:rgba(0,200,100,.4);color:rgba(0,230,120,.8)}
+.dw{text-align:center;padding:3rem}
+</style>
+</head>
+<body>
+
+<div class="sky">
+  <span class="s1"></span><span class="s2"></span>
+  <span class="s3"></span><span class="s4"></span>
+</div>
+<div class="stars" id="starsEl"></div>
+<div class="shimmer-band"></div>
+
+<div class="wrap">
+
+  <!-- Header -->
+  <div class="hdr">
+    <div class="hdr-orn">
+      <div class="hdr-line"></div>
+      <div class="hdr-gem">◈ ◈ ◈</div>
+      <div class="hdr-line"></div>
+    </div>
+    <div class="logo-row">
+      <span class="l-main">SOCIAL</span>
+      <span class="l-2">2</span>
+    </div>
+    <div class="l-sub">Sciences &nbsp; Showcase</div>
+    <div class="gline"></div>
+    <div class="tag">✦ &nbsp; ระบบสุ่มลำดับทีมนำเสนอ &nbsp; ✦</div>
+  </div>
+
+  <!-- Nav -->
+  <nav>
+    <button class="nb on" onclick="showPage('manage',this)">จัดการทีม</button>
+    <button class="nb" onclick="showPage('select',this)">เลือกทีม</button>
+    <button class="nb" onclick="showPage('random',this)">สุ่มทีม</button>
+  </nav>
+
+  <!-- จัดการทีม -->
+  <div id="page-manage" class="panel">
+    <div class="ph">
+      <span class="pt">▸ จัดการทีมทั้งหมด</span>
+      <button class="btn-a" onclick="addTeam()">+ เพิ่มทีม</button>
+    </div>
+    <div id="manage-grid" class="gm">
+      <div class="empty">◈ &nbsp; ยังไม่มีทีม กด "เพิ่มทีม" เพื่อเริ่มต้น &nbsp; ◈</div>
+    </div>
+  </div>
+
+  <!-- เลือกทีม -->
+  <div id="page-select" class="panel" style="display:none">
+    <div style="text-align:center;margin-bottom:1.1rem">
+      <div class="pt">▸ เลือกทีมที่จะสุ่ม</div>
+      <div class="scc" id="sel-count">เลือกแล้ว 0 ทีม</div>
+    </div>
+    <div id="select-grid" class="sg"></div>
+  </div>
+
+  <!-- สุ่มทีม -->
+  <div id="page-random" class="panel" style="display:none">
+    <div id="rnd-content">
+      <div class="sw">
+        <button class="btn-start" onclick="startSpin()">
+          <div class="bframe"></div>
+          <span>✦ &nbsp; เริ่มสุ่มทีม &nbsp; ✦</span>
+        </button>
+        <p id="spin-hint" style="margin-top:14px;color:rgba(0,180,80,.35);font-size:.85rem;display:none;letter-spacing:.05em;font-family:'Rajdhani',sans-serif">กรุณาเลือกทีมอย่างน้อย 1 ทีม</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* Stars */
+(function(){
+  var el=document.getElementById('starsEl');
+  for(var i=0;i<140;i++){
+    var d=document.createElement('div');
+    d.className='star';
+    var sz=(Math.random()*.9+.2)+'px';
+    var td=(Math.random()*4+1.5).toFixed(1)+'s';
+    var del=(Math.random()*6).toFixed(1)+'s';
+    d.style.cssText='width:'+sz+';height:'+sz+';top:'+(Math.random()*100)+'%;left:'+(Math.random()*100)+'%;--td:'+td+';--del:'+del;
+    el.appendChild(d);
+  }
+})();
+
+var teams=[],selected=[],spinTimer=null,dispResult=null;
+
+function uid(){return Date.now()+Math.floor(Math.random()*9999);}
+
+function showPage(p,btn){
+  ['manage','select','random'].forEach(function(x){
+    document.getElementById('page-'+x).style.display=x===p?'':'none';
+  });
+  document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  if(p==='select') renderSelect();
+  if(p==='random') renderRandom();
+}
+
+/* Manage */
+function addTeam(){teams.push({id:uid(),image:null,name:''});renderManage();}
+function delTeam(id){
+  teams=teams.filter(function(t){return t.id!==id;});
+  selected=selected.filter(function(s){return s!==id;});
+  renderManage();
+}
+function uploadImg(id){
+  var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  inp.onchange=function(e){
+    var f=e.target.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onloadend=function(){
+      for(var i=0;i<teams.length;i++){if(teams[i].id===id){teams[i].image=r.result;break;}}
+      renderManage();
+    };
+    r.readAsDataURL(f);
+  };
+  inp.click();
+}
+function removeImg(id){
+  for(var i=0;i<teams.length;i++){if(teams[i].id===id){teams[i].image=null;break;}}
+  renderManage();
+}
+function updateName(id,val){
+  for(var i=0;i<teams.length;i++){if(teams[i].id===id){teams[i].name=val;break;}}
+}
+function renderManage(){
+  var g=document.getElementById('manage-grid');
+  if(!teams.length){g.innerHTML='<div class="empty">◈ &nbsp; ยังไม่มีทีม กด "เพิ่มทีม" เพื่อเริ่มต้น &nbsp; ◈</div>';return;}
+  var h='';
+  for(var i=0;i<teams.length;i++){
+    var t=teams[i];
+    var im=t.image
+      ?'<div class="ib"><img src="'+t.image+'"/><button class="bri" onclick="removeImg('+t.id+')">✕</button></div>'
+      :'<div class="ul" onclick="uploadImg('+t.id+')"><div class="ul-in"><div style="font-size:1.6rem">⬆</div><span>อัปโหลดรูปทีม</span><span style="font-size:.65rem;opacity:.5">16:9</span></div></div>';
+    h+='<div class="tc"><button class="bdel" onclick="delTeam('+t.id+')">ลบ</button>'+im
+      +'<input class="tni" type="text" placeholder="ชื่อทีม / โครงงาน" value="'+(t.name||'')+'" oninput="updateName('+t.id+',this.value)"/></div>';
+  }
+  g.innerHTML=h;
+}
+
+/* Select */
+function toggleSel(id){
+  var i=selected.indexOf(id);
+  if(i>-1) selected.splice(i,1); else selected.push(id);
+  renderSelect();
+}
+function renderSelect(){
+  var g=document.getElementById('select-grid');
+  var wi=teams.filter(function(t){return t.image;});
+  document.getElementById('sel-count').textContent='เลือกแล้ว '+selected.length+' ทีม';
+  if(!wi.length){g.innerHTML='<div class="empty">◈ &nbsp; ยังไม่มีทีม กรุณาอัปโหลดรูปในหน้า "จัดการทีม" &nbsp; ◈</div>';return;}
+  var h='';
+  for(var i=0;i<wi.length;i++){
+    var t=wi[i];var s=selected.indexOf(t.id)>-1;
+    h+='<div class="sc '+(s?'sel':'nos')+'" onclick="toggleSel('+t.id+')">'
+      +'<div class="ib"><img src="'+t.image+'"/></div>'
+      +(t.name?'<div class="scn" style="color:'+(s?'#5fffa8':'rgba(0,200,90,.52)')+'">'+t.name+'</div>':'')
+      +(s?'<div class="cb">✓</div>':'')
+      +'</div>';
+  }
+  g.innerHTML=h;
+}
+
+/* Random */
+function renderRandom(){
+  dispResult=null;
+  if(spinTimer){clearTimeout(spinTimer);spinTimer=null;}
+  var dis=selected.length<1?'disabled':'';
+  var hint=selected.length<1?'':'display:none';
+  document.getElementById('rnd-content').innerHTML=
+    '<div class="sw"><button class="btn-start" '+dis+' onclick="startSpin()"><div class="bframe"></div><span>✦ &nbsp; เริ่มสุ่มทีม &nbsp; ✦</span></button>'
+    +'<p style="margin-top:14px;color:rgba(0,180,80,.35);font-size:.85rem;'+hint+';letter-spacing:.05em;font-family:Rajdhani,sans-serif">กรุณาเลือกทีมอย่างน้อย 1 ทีม</p></div>';
+}
+
+function makeSpinHTML(t){
+  return '<div class="spin-outer">'
+    +'<div class="spin-lbl">◈ &nbsp; กำลังสุ่มทีมนำเสนอ &nbsp; ◈</div>'
+    +'<div class="spin-frame" id="sframe">'
+    +'<div class="scan"></div>'
+    +'<div class="vig"></div>'
+    +'<div class="corn tl"></div><div class="corn tr"></div><div class="corn bl"></div><div class="corn br"></div>'
+    +'<div class="gfr" id="gfr"></div>'
+    +'<div class="simg-wrap"><img id="simg" src="'+(t.image||'')+'"/></div>'
+    +'<div class="sbar"></div>'
+    +'<div class="sname" id="sname">'+(t.name||'')+'</div>'
+    +'</div>'
+    +'<div class="spd" id="spd">'
+    +'<div class="spd-dot on"></div><div class="spd-dot on"></div><div class="spd-dot on"></div><div class="spd-dot on"></div><div class="spd-dot on"></div>'
+    +'</div>'
+    +'</div>'
+    +'<div class="br"><button class="brr" onclick="stopEarly()">⏹ &nbsp; หยุดสุ่ม</button></div>';
+}
+
+function startSpin(overSel){
+  var pool=overSel||selected;
+  if(pool.length<1){alert('กรุณาเลือกทีมอย่างน้อย 1 ทีม');return;}
+  var pd=teams.filter(function(t){return pool.indexOf(t.id)>-1;});
+  if(!pd.length) return;
+  var first=pd[Math.floor(Math.random()*pd.length)];
+  document.getElementById('rnd-content').innerHTML=makeSpinHTML(first);
+
+  var elapsed=0,totalMs=6000,step=70,current=step;
+  function tick(){
+    var p=elapsed/totalMs;
+    if(p>0.55) current=Math.min(step+Math.pow((p-.55)*2.2,2.5)*700,700);
+    var pick=pd[Math.floor(Math.random()*pd.length)];
+    var img=document.getElementById('simg');
+    var nm=document.getElementById('sname');
+    if(img&&pick.image) img.src=pick.image;
+    if(nm) nm.textContent=pick.name||'';
+    /* speed dots */
+    var spd=document.getElementById('spd');
+    if(spd){
+      var dots=spd.querySelectorAll('.spd-dot');
+      var active=current<120?5:current<250?4:current<380?3:current<520?2:1;
+      for(var i=0;i<dots.length;i++) dots[i].className='spd-dot'+(i<active?' on':'');
+    }
+    elapsed+=current;
+    if(elapsed>=totalMs){
+      clearTimeout(spinTimer);
+      var winner=pd[Math.floor(Math.random()*pd.length)];
+      if(img&&winner.image) img.src=winner.image;
+      if(nm) nm.textContent=winner.name||'';
+      dispResult=winner;
+      setTimeout(function(){revealResult(pool,winner);},480);
+      return;
+    }
+    spinTimer=setTimeout(tick,current);
+  }
+  spinTimer=setTimeout(tick,current);
+}
+
+function stopEarly(){
+  if(spinTimer){clearTimeout(spinTimer);spinTimer=null;}
+  var pool=selected;
+  var pd=teams.filter(function(t){return pool.indexOf(t.id)>-1;});
+  if(!pd.length) return;
+  var winner=pd[Math.floor(Math.random()*pd.length)];
+  var img=document.getElementById('simg');
+  var nm=document.getElementById('sname');
+  if(img&&winner.image) img.src=winner.image;
+  if(nm) nm.textContent=winner.name||'';
+  dispResult=winner;
+  setTimeout(function(){revealResult(pool,winner);},400);
+}
+
+function revealResult(pool,winner){
+  /* glow up spin frame */
+  var gfr=document.getElementById('gfr');
+  var sf=document.getElementById('sframe');
+  var lbl=document.querySelector('.spin-lbl');
+  var spd=document.getElementById('spd');
+  var scan=document.querySelector('.scan');
+  var sbar=document.querySelector('.sbar');
+  if(gfr) gfr.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:6;border:1px solid rgba(0,255,138,.75);border-radius:3px;box-shadow:inset 0 0 30px rgba(0,255,138,.1)';
+  if(sf) sf.style.boxShadow='0 0 70px rgba(0,255,138,.35),0 0 140px rgba(0,200,100,.12)';
+  if(lbl){lbl.textContent='◈ \u00a0 ทีมที่ได้นำเสนอ \u00a0 ◈';lbl.style.color='rgba(0,255,138,.7)';}
+  if(spd) spd.style.display='none';
+  if(scan) scan.style.display='none';
+  if(sbar){sbar.style.animation='none';sbar.style.opacity='1';}
+  var nm2=document.getElementById('sname');
+  if(nm2){nm2.style.color='#5fffa8';nm2.style.fontSize='1.15rem';nm2.style.textShadow='0 0 22px rgba(0,255,138,.55)';}
+
+  /* result block */
+  var div=document.createElement('div');
+  div.className='result-outer';
+  div.innerHTML=
+    '<div class="sparkle">✦ &nbsp; ✦ &nbsp; ✦ &nbsp; ✦ &nbsp; ✦</div>'
+    +'<div class="br" style="margin-top:1.2rem">'
+    +(pool.length>1?'<button class="bc" onclick="confirmNext()">✓ &nbsp; ยืนยัน &nbsp; และสุ่มทีมถัดไป</button>':'')
+    +'<button class="brr" onclick="renderRandom()">🔄 &nbsp; สุ่มใหม่</button>'
+    +'</div>';
+
+  var oldBr=document.querySelector('#rnd-content .br');
+  if(oldBr) oldBr.remove();
+  var sout=document.querySelector('.spin-outer');
+  if(sout) sout.after(div);
+}
+
+function confirmNext(){
+  if(!dispResult) return;
+  var ns=selected.filter(function(id){return id!==dispResult.id;});
+  selected=ns;
+  if(spinTimer){clearTimeout(spinTimer);spinTimer=null;}
+  if(ns.length<1){
+    document.getElementById('rnd-content').innerHTML=
+      '<div class="dw"><div style="font-size:2rem;color:rgba(0,255,138,.5);margin-bottom:14px">◈</div>'
+      +'<div style="font-size:1.5rem;color:#5fffa8;font-weight:800;letter-spacing:.06em">สุ่มครบทุกทีมแล้ว!</div>'
+      +'<div class="br"><button class="brr" style="margin-top:1rem" onclick="renderRandom()">เริ่มใหม่</button></div></div>';
+    return;
+  }
+  renderRandom();
+  setTimeout(function(){startSpin(ns);},300);
+}
+</script>
+</body>
+</html>
